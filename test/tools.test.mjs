@@ -215,6 +215,10 @@ test('canvas_export：显式 region 直接透传，不去打扰画布', async ()
 
   await def.execute({ region: { x: 1, y: 2, w: 3, h: 4 } }, {})
   assert.deepEqual(service.calls, [{ tool: 'exportPNG', args: { scale: 2, region: { x: 1, y: 2, w: 3, h: 4 } } }])
+
+  // 小数画布（拖过的画布：x=171.6、w=2207.92）不能取整，否则画板的底色就对不上。
+  await def.execute({ region: { x: 171.6, y: -351, w: 2207.92, h: 1280 } }, {})
+  assert.deepEqual(service.calls.at(-1).args.region, { x: 171.6, y: -351, w: 2207.92, h: 1280 })
 })
 
 test('canvas_export：region 写坏了就当没给（宁可整板导出，也不要导出一块空区域）', async () => {
@@ -272,6 +276,8 @@ test('canvas_open：只报状态，不替用户点按钮', async () => {
 test('normalizeRegion：只收四个有限数、宽高为正的矩形', () => {
   assert.deepEqual(normalizeRegion({ x: 1, y: 2, w: 3, h: 4 }), { x: 1, y: 2, w: 3, h: 4 })
   assert.deepEqual(normalizeRegion({ x: '5', y: 0, w: '3', h: 4 }), { x: 5, y: 0, w: 3, h: 4 })
+  const frac = { x: 171.6, y: -351, w: 2207.92, h: 1280 }
+  assert.deepEqual(normalizeRegion(frac), frac, '小数边界原样留着，别取整')
   assert.equal(normalizeRegion({ x: 0, y: 0, w: 0, h: 10 }), null, '宽为 0 不是一块画布')
   assert.equal(normalizeRegion({ x: 'a', y: 0, w: 3, h: 4 }), null)
   assert.equal(normalizeRegion(null), null)

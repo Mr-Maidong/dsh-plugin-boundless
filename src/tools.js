@@ -315,8 +315,9 @@ export function buildToolDefinitions({ service, config, savePng = null, readHelp
   /**
    * 导出区域：给了 `region` 就用它；给了 `canvas`（名字或 id）就问画板要那块画布的矩形。
    * 为什么值得多这一步：画板导出时**先铺一层自己的暗底**，只有导出区域正好等于某块画布
-   * 才会把该画布的 `bgColor` 盖上去。所以整板导出永远是暗底 —— 一块浅色画布导出来会变成
-   * 深色底配深色标题字，看着像没改。
+   * 才会把该画布的 `bgColor` 盖上去（画板按 ±0.5px 容差认画布：拖过的画布可能是 171.6 这种
+   * 小数，而这里拿到的 canvasElements 矩形是取整的 172）。所以整板导出永远是暗底 —— 一块
+   * 浅色画布导出来会变成深色底配深色标题字，看着像没改。
    */
   const resolveRegion = async (args, exec) => {
     const explicit = normalizeRegion(args?.region)
