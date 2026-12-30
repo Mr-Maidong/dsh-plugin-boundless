@@ -2,6 +2,10 @@
 
 把 [无边画板 Boundless](https://github.com/Mr-Maidong/archboard) 装进 DeepSeek Harness：会话页头多一个「画板」按钮，点开是一块可以画系统架构图的面板；同时 Agent 拿到 `canvas_*` 工具，**在同一个画布上画**。
 
+![林业政务系统 · 三横四纵总体架构——在 Boundless 画板上画的示例（画板导出的 PNG）](docs/preview-architecture.png)
+
+*上图就是画板里画的一张「林业政务系统 · 三横四纵总体架构」：三横（业务应用层 / 数据资源层 / 基础设施层）+ 四纵（政策法规 / 标准规范 / 安全保障 / 运维管理），30 张卡片、3 条层带、4 张竖卡，图标来自内置素材库；图是从画板直接导出的一整张 PNG，没有再做后期。*
+
 关键不在于「多一个面板」，而在于**模型画的和你画的，是同一张图**：同一条撤销历史、同一个本地存档、同一套图层树与导出。Agent 下笔之后你按 ⌘Z 能撤，你改完的图 Agent 下一轮读到的是最新状态。
 
 仓库：<https://github.com/Mr-Maidong/dsh-plugin-boundless>（topic：`dsh`、`dsh-plugin`、`deepseek-harness`）
