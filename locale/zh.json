@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "无边画板",
+    "description": "把无边画板装进会话：页头一枚按钮下拉展开画布，Agent 用 canvas_* 工具直接改同一块画布。画系统架构图、网络拓扑图、泳道图都不用离开对话。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

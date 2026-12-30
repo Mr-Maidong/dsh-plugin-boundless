@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.log
+
+# Canvas exports written by canvas_export (default exportDir: .boundless)
+.boundless/

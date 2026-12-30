@@ -1,0 +1,24 @@
+# Patch layer for dsh-plugin-boundless, applied when a profile selects this bundle.
+#
+# One row mounts the whole plugin: the static-asset route that serves the Boundless
+# drawing app to the browser, the per-Session bridge that carries `canvas_*` tool
+# calls into the open canvas, and the agent tools themselves.
+#
+# The row is inserted (not id-targeted) because an id patch cannot point an
+# existing row at a different package. Configure it through its Config below, or
+# in the profile's own cordis.patch.yml with an `- id: boundless` override.
+- insert:
+    - id: boundless
+      name: dsh-plugin-boundless
+      config:
+        # Directory holding the Boundless web app (index.html + app.js + app.css
+        # + components/ + brand/ + vendor/). Everything under it is served
+        # read-only through the plugin's asset route; nothing is copied.
+        appRoot: D:/Workbase/AgentBase/archboard
+        # Where `canvas_export` writes exported PNG files. Relative paths resolve
+        # against the Session working directory.
+        exportDir: .boundless
+        # How long a `canvas_*` tool waits for an open canvas to answer, in ms.
+        callTimeoutMs: 60000
+        # Named canvases the agent may drive. Empty means "any open canvas".
+        documents: []

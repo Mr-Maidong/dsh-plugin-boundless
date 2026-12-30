@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Boundless canvas",
+    "description": "Adds a Boundless (无边画板) canvas to the Session: a header button drops down a panel holding the drawing app, and the Agent drives the same canvas with canvas_* tools. Use it to lay out system architecture, network topology, and swimlane diagrams in hairline boxes without leaving the conversation.",
+    "detail": "docs/DETAIL.md"
+  }
+}
